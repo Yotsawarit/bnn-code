@@ -13,7 +13,7 @@
 Use one of these private channels:
 
 1. **GitHub Security Advisory (preferred)**: Go to `Security` tab → `Report a vulnerability` → fill **Request CVE** if needed. Attach PoC privately.
-2. **Email**: yotsawarit@bnn-code (or via GitHub Sponsors contact)
+2. **Email**: pudpongyotsawarit@gmail.com (or via GitHub Sponsors contact)
 
 We aim to respond within 48 hours and coordinate disclosure.
 
