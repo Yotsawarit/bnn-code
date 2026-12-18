@@ -1,0 +1,32 @@
+name: BitNet platform checks
+
+on:
+  push:
+    branches: [feat/unified-bitnet-ai-security-bot]
+  pull_request:
+    branches: [security/add-cargo-audit-workflow]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install dependencies
+        run: npm install --ignore-scripts
+      - name: Dependency vulnerability audit
+        run: npm audit --audit-level=moderate
+      - name: Check API syntax
+        run: npm run check:server
+      - name: API tests
+        run: npm test
+      - name: Production frontend build
+        run: npm run build
